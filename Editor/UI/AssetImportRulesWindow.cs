@@ -39,7 +39,7 @@ namespace Haru.AssetPolicy.Editor.UI
         /// <summary>
         /// Opens or focuses the Import Policy Workbench editor window.
         /// </summary>
-        [MenuItem("Tools/Haru/Assets/AssetPolicy/Import Policy Workbench", false, 150)]
+        [MenuItem("Tools/AssetPolicy/Import Policy Workbench", false, 150)]
         public static void ShowWindow()
         {
             var window = GetWindow<AssetImportRulesWindow>("AssetImportRules");

@@ -178,7 +178,7 @@ namespace Haru.AssetPolicy.Editor.Core
     /// Project import policy asset configuring non-destructive rules for Sprites, UI, Textures,
     /// 3D Models, and Audio clips.
     /// </summary>
-    [CreateAssetMenu(fileName = "AssetImportPolicy", menuName = "Haru/AssetPolicy/Import Policy", order = 100)]
+    [CreateAssetMenu(fileName = "AssetImportPolicy", menuName = "AssetPolicy/Import Policy", order = 100)]
     public sealed class AssetImportPolicyAsset : ScriptableObject
     {
         /// <summary>Controls whether rules auto-apply on import, run in audit-only mode, or stay disabled.</summary>
