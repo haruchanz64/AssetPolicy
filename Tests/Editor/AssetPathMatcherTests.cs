@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using AssetImportRules.Editor.Core;
+using Haru.AssetPolicy.Editor.Core;
 using NUnit.Framework;
 
-namespace AssetImportRules.Tests
+namespace Haru.AssetPolicy.Tests
 {
     public sealed class AssetPathMatcherTests
     {

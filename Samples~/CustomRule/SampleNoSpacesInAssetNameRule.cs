@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
-using AssetImportRules.Editor.Core;
+using Haru.AssetPolicy.Editor.Core;
 using UnityEditor;
 
-namespace AssetImportRules.Samples
+namespace Haru.AssetPolicy.Samples
 {
     /// <summary>
     /// Example custom IAssetImportRule verifying that imported assets under Assets/Art/

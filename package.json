@@ -1,8 +1,8 @@
 {
-  "name": "com.haruchanz64.asset-import-rules",
+  "name": "com.haruchanz64.assetpolicy",
   "version": "1.0.1",
-  "displayName": "AssetImportRules",
-  "description": "Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprites, UI, Textures, 3D Models, and Audio clips, with non-destructive overrides, dry-run diff auditing, batch re-import, and custom IAssetImportRule extensibility.",
+  "displayName": "Haru AssetPolicy",
+  "description": "Rule-driven Unity Editor pipeline for auditing and enforcing Sprite, Texture, 3D Model, and Audio import settings via AssetPostprocessor and dry-run diffs.",
   "unity": "6000.0",
   "license": "MIT",
   "keywords": [
@@ -22,8 +22,8 @@
   },
   "samples": [
     {
-      "displayName": "Custom Import Rule Sample",
-      "description": "Example IAssetImportRule showing how to extend AssetImportRules with custom naming or importer checks.",
+      "displayName": "Haru AssetPolicy",
+      "description": "Rule-driven Unity Editor pipeline for auditing and enforcing Sprite, Texture, 3D Model, and Audio import settings via AssetPostprocessor and dry-run diffs.",
       "path": "Samples~/CustomRule"
     }
   ]

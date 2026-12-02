@@ -1,6 +1,6 @@
 {
-  "name": "AssetImportRules.Editor",
-  "rootNamespace": "AssetImportRules.Editor",
+  "name": "Haru.AssetPolicy.Editor",
+  "rootNamespace": "Haru.AssetPolicy.Editor",
   "references": [],
   "includePlatforms": [
     "Editor"

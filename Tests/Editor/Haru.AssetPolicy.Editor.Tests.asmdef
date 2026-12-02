@@ -1,10 +1,10 @@
 {
-  "name": "AssetImportRules.Editor.Tests",
-  "rootNamespace": "AssetImportRules.Tests",
+  "name": "Haru.AssetPolicy.Editor.Tests",
+  "rootNamespace": "Haru.AssetPolicy.Tests",
   "references": [
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
-    "AssetImportRules.Editor"
+    "Haru.AssetPolicy.Editor"
   ],
   "includePlatforms": [
     "Editor"

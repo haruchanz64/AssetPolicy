@@ -1,7 +1,7 @@
-using AssetImportRules.Editor.Core;
+using Haru.AssetPolicy.Editor.Core;
 using UnityEditor;
 
-namespace AssetImportRules.Editor.Pipeline
+namespace Haru.AssetPolicy.Editor.Pipeline
 {
     /// <summary>
     /// Automatically enforces the active AssetImportPolicyAsset during Texture, Model, and Audio imports

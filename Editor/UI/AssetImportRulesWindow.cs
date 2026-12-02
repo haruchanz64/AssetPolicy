@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using AssetImportRules.Editor.Core;
-using AssetImportRules.Editor.Pipeline;
+using Haru.AssetPolicy.Editor.Core;
+using Haru.AssetPolicy.Editor.Pipeline;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace AssetImportRules.Editor.UI
+namespace Haru.AssetPolicy.Editor.UI
 {
     /// <summary>
     /// UI Toolkit workbench for configuring AssetImportPolicyAsset rules (Sprites, UI, Textures,
@@ -39,7 +39,7 @@ namespace AssetImportRules.Editor.UI
         /// <summary>
         /// Opens or focuses the Import Policy Workbench editor window.
         /// </summary>
-        [MenuItem("Tools/HaruChanZ64/Assets/AssetImportRules/Import Policy Workbench", false, 150)]
+        [MenuItem("Tools/Haru/Assets/AssetPolicy/Import Policy Workbench", false, 150)]
         public static void ShowWindow()
         {
             var window = GetWindow<AssetImportRulesWindow>("AssetImportRules");
@@ -61,7 +61,7 @@ namespace AssetImportRules.Editor.UI
             // Header
             var header = new VisualElement();
             header.AddToClassList("air-header");
-            var title = new Label("AssetImportRules — Import Policy & Compliance Workbench");
+            var title = new Label("Haru.AssetPolicy — Import Policy & Compliance Workbench");
             title.AddToClassList("air-title");
             header.Add(title);
             header.Add(new Button(RunDryRun) { text = "Run Dry-Run Audit" });
@@ -484,7 +484,7 @@ namespace AssetImportRules.Editor.UI
         /// <summary>Loads <c>AssetImportRulesStyles.uss</c> from the package path (or falls back to an AssetDatabase search) and attaches it.</summary>
         private static void AttachStyles(VisualElement target)
         {
-            const string pkgPath = "Packages/com.haruchanz64.asset-import-rules/Editor/UI/AssetImportRulesStyles.uss";
+            const string pkgPath = "Packages/com.haruchanz64.assetpolicy/Editor/UI/AssetImportRulesStyles.uss";
             var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(pkgPath);
             if (sheet == null)
             {

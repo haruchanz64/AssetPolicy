@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace AssetImportRules.Editor.Core
+namespace Haru.AssetPolicy.Editor.Core
 {
     /// <summary>
     /// Controls how <see cref="AssetImportRulesPostprocessor"/> and build guards enforce the active import policy.
@@ -178,7 +178,7 @@ namespace AssetImportRules.Editor.Core
     /// Project import policy asset configuring non-destructive rules for Sprites, UI, Textures,
     /// 3D Models, and Audio clips.
     /// </summary>
-    [CreateAssetMenu(fileName = "AssetImportPolicy", menuName = "AssetImportRules/Import Policy", order = 100)]
+    [CreateAssetMenu(fileName = "AssetImportPolicy", menuName = "Haru/AssetPolicy/Import Policy", order = 100)]
     public sealed class AssetImportPolicyAsset : ScriptableObject
     {
         /// <summary>Controls whether rules auto-apply on import, run in audit-only mode, or stay disabled.</summary>

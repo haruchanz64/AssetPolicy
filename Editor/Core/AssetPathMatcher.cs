@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 
-namespace AssetImportRules.Editor.Core
+namespace Haru.AssetPolicy.Editor.Core
 {
     /// <summary>
     /// Pure C# asset path matcher supporting folder prefixes, glob patterns (*, **, ?),
