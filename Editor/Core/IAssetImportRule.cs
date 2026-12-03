@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 
-namespace Haru.AssetPolicy.Editor.Core
+namespace AssetPolicy.Editor.Core
 {
     /// <summary>
     /// High-level asset importer category assigned to each audited item in an <see cref="ImportComplianceReport"/>.
@@ -52,7 +52,7 @@ namespace Haru.AssetPolicy.Editor.Core
     }
 
     /// <summary>
-    /// Serializable result produced by <see cref="Haru.AssetPolicy.Editor.Pipeline.AssetComplianceAuditor.RunDryRunAudit"/>.
+    /// Serializable result produced by <see cref="AssetPolicy.Editor.Pipeline.AssetComplianceAuditor.RunDryRunAudit"/>.
     /// </summary>
     [Serializable]
     public sealed class ImportComplianceReport

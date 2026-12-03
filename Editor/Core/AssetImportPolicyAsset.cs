@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.AssetPolicy.Editor.Core
+namespace AssetPolicy.Editor.Core
 {
     /// <summary>
     /// Controls how <see cref="AssetImportRulesPostprocessor"/> and build guards enforce the active import policy.

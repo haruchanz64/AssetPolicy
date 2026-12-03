@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Haru.AssetPolicy.Editor.Core;
-using Haru.AssetPolicy.Editor.Pipeline;
+using AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Pipeline;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Haru.AssetPolicy.Editor.UI
+namespace AssetPolicy.Editor.UI
 {
     /// <summary>
     /// UI Toolkit workbench for configuring AssetImportPolicyAsset rules (Sprites, UI, Textures,
@@ -61,7 +61,7 @@ namespace Haru.AssetPolicy.Editor.UI
             // Header
             var header = new VisualElement();
             header.AddToClassList("air-header");
-            var title = new Label("Haru.AssetPolicy — Import Policy & Compliance Workbench");
+            var title = new Label("AssetPolicy — Import Policy & Compliance Workbench");
             title.AddToClassList("air-title");
             header.Add(title);
             header.Add(new Button(RunDryRun) { text = "Run Dry-Run Audit" });

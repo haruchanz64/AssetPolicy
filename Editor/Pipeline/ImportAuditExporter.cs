@@ -1,12 +1,12 @@
 using System;
 using System.Text;
-using Haru.AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Core;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace Haru.AssetPolicy.Editor.Pipeline
+namespace AssetPolicy.Editor.Pipeline
 {
     /// <summary>
     /// Serializes <see cref="ImportComplianceReport"/> instances to JSON and Markdown summaries.
@@ -75,8 +75,8 @@ namespace Haru.AssetPolicy.Editor.Pipeline
     /// </summary>
     public sealed class ImportAuditBuildGuard : IPreprocessBuildWithReport
     {
-        private const string EnabledKey = "Haru.AssetPolicy.PreBuildEnabled";
-        private const string FailKey = "Haru.AssetPolicy.PreBuildFailOnNonCompliant";
+        private const string EnabledKey = "AssetPolicy.PreBuildEnabled";
+        private const string FailKey = "AssetPolicy.PreBuildFailOnNonCompliant";
 
         /// <inheritdoc/>
         public int callbackOrder => 15;
@@ -113,7 +113,7 @@ namespace Haru.AssetPolicy.Editor.Pipeline
             var audit = AssetComplianceAuditor.RunDryRunAudit(policy);
             if (audit.nonCompliantAssets > 0)
             {
-                string msg = $"[Haru.AssetPolicy] Pre-build audit found {audit.nonCompliantAssets} non-compliant asset(s) (Score: {audit.complianceScore}/100).";
+                string msg = $"[AssetPolicy] Pre-build audit found {audit.nonCompliantAssets} non-compliant asset(s) (Score: {audit.complianceScore}/100).";
                 if (FailOnNonCompliant)
                 {
                     throw new BuildFailedException(msg);

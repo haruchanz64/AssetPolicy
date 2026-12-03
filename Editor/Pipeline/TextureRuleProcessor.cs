@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Haru.AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Core;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.AssetPolicy.Editor.Pipeline
+namespace AssetPolicy.Editor.Pipeline
 {
     /// <summary>
     /// Audits and applies <see cref="TextureImportRuleConfig"/> overrides, including optional per-platform settings,

@@ -1,6 +1,6 @@
 {
-  "name": "Haru.AssetPolicy.Editor",
-  "rootNamespace": "Haru.AssetPolicy.Editor",
+  "name": "AssetPolicy.Editor",
+  "rootNamespace": "AssetPolicy.Editor",
   "references": [],
   "includePlatforms": [
     "Editor"

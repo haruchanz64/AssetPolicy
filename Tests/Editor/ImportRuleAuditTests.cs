@@ -1,12 +1,12 @@
 using System;
 using System.IO;
-using Haru.AssetPolicy.Editor.Core;
-using Haru.AssetPolicy.Editor.Pipeline;
+using AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Pipeline;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.AssetPolicy.Tests
+namespace AssetPolicy.Tests
 {
     public sealed class ImportRuleAuditTests
     {

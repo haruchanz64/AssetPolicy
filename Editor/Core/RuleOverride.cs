@@ -1,6 +1,6 @@
 using System;
 
-namespace Haru.AssetPolicy.Editor.Core
+namespace AssetPolicy.Editor.Core
 {
     /// <summary>
     /// Explicit opt-in override wrapper so import rules modify only configured properties

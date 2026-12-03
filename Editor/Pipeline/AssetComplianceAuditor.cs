@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Haru.AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Core;
 using UnityEditor;
 using UnityEngine;
 
-namespace Haru.AssetPolicy.Editor.Pipeline
+namespace AssetPolicy.Editor.Pipeline
 {
     /// <summary>
     /// Resolves the active AssetImportPolicyAsset, discovers custom IAssetImportRule extensions,
@@ -12,7 +12,7 @@ namespace Haru.AssetPolicy.Editor.Pipeline
     /// </summary>
     public static class AssetComplianceAuditor
     {
-        private const string ActivePolicyGuidKey = "Haru.AssetPolicy.ActivePolicyGuid";
+        private const string ActivePolicyGuidKey = "AssetPolicy.ActivePolicyGuid";
 
         /// <summary>
         /// Loads the active <see cref="AssetImportPolicyAsset"/> stored in <see cref="EditorPrefs"/>,
@@ -84,7 +84,7 @@ namespace Haru.AssetPolicy.Editor.Pipeline
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogWarning($"[Haru.AssetPolicy] Failed to instantiate custom rule '{t.FullName}': {ex.Message}");
+                    Debug.LogWarning($"[AssetPolicy] Failed to instantiate custom rule '{t.FullName}': {ex.Message}");
                 }
             }
 

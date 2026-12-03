@@ -1,7 +1,7 @@
 {
   "name": "com.haruchanz64.assetpolicy",
   "version": "1.0.1",
-  "displayName": "Haru AssetPolicy",
+  "displayName": "AssetPolicy",
   "description": "Rule-driven Unity Editor pipeline for auditing and enforcing Sprite, Texture, 3D Model, and Audio import settings via AssetPostprocessor and dry-run diffs.",
   "unity": "6000.0",
   "license": "MIT",
@@ -22,7 +22,7 @@
   },
   "samples": [
     {
-      "displayName": "Haru AssetPolicy",
+      "displayName": "AssetPolicy",
       "description": "Rule-driven Unity Editor pipeline for auditing and enforcing Sprite, Texture, 3D Model, and Audio import settings via AssetPostprocessor and dry-run diffs.",
       "path": "Samples~/CustomRule"
     }

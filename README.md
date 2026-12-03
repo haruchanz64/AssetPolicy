@@ -1,4 +1,4 @@
-# Haru.AssetPolicy
+# AssetPolicy
 
 Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprites, UI textures, general textures, 3D Models, and Audio clips. It enforces team-configured `AssetImportPolicyAsset` rules automatically via `AssetPostprocessor`, audits existing project assets with non-destructive `Current -> Expected` property diffs, and supports custom `IAssetImportRule` extensions discovered via `TypeCache`.
 
@@ -18,7 +18,7 @@ Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprite
 ## Requirements
 
 - Unity `6000.0` or newer
-- Editor-only package (`Haru.AssetPolicy.Editor` compiles only for the `Editor` platform; zero runtime footprint)
+- Editor-only package (`AssetPolicy.Editor` compiles only for the `Editor` platform; zero runtime footprint)
 - Zero required external dependencies
 
 ## Installation
@@ -30,7 +30,7 @@ Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprite
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/Haru.AssetPolicy.git
+https://github.com/haruchanz64/AssetPolicy.git
 ```
 
 ### Local package
@@ -40,7 +40,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.assetpolicy": "file:../Plugins/Haru.AssetPolicy"
+    "com.haruchanz64.assetpolicy": "file:../Plugins/AssetPolicy"
   }
 }
 ```
@@ -59,7 +59,7 @@ Add the package path to `Packages/manifest.json`:
 
 ### Policy resolution and enforcement pipeline
 
-- **Active policy resolution (`AssetComplianceAuditor.GetActivePolicy`):** Reads the selected policy GUID from `EditorPrefs` (`Haru.AssetPolicy.ActivePolicyGuid`). If unset or missing, it falls back to the first `AssetImportPolicyAsset` found via `AssetDatabase.FindAssets("t:AssetImportPolicyAsset")`.
+- **Active policy resolution (`AssetComplianceAuditor.GetActivePolicy`):** Reads the selected policy GUID from `EditorPrefs` (`AssetPolicy.ActivePolicyGuid`). If unset or missing, it falls back to the first `AssetImportPolicyAsset` found via `AssetDatabase.FindAssets("t:AssetImportPolicyAsset")`.
 - **Automatic import hook (`AssetImportRulesPostprocessor`):** Hooks `OnPreprocessTexture`, `OnPreprocessModel`, and `OnPreprocessAudio`. When the active policy uses `ImportEnforcementMode.AutoApplyOnImport` and the asset is not exempt, all matching built-in rules run in ascending `priority` order, followed by discovered `IAssetImportRule` extensions in ascending `Priority` order. Because rules run in ascending order, higher priority values apply later and win on overlapping properties.
 - **Dry-run audit vs. batch apply:** `AssetComplianceAuditor.RunDryRunAudit(policy, rootFolder)` inspects `t:Texture t:Model t:AudioClip` assets without modifying any importer and computes `complianceScore = round(compliantAssets / matchedAssets * 100)` (or `100` when zero assets match). `AssetComplianceAuditor.ApplyPolicyToAssetPaths(policy, paths)` wraps updates in `AssetDatabase.StartAssetEditing()` / `StopAssetEditing()` and calls `SaveAndReimport()` only on importers that actually changed.
 
@@ -79,7 +79,7 @@ Place a concrete class implementing `IAssetImportRule` with a public parameterle
 
 ```csharp
 using System.Collections.Generic;
-using Haru.AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Core;
 using UnityEditor;
 
 public sealed class MaxLightmappedModelScaleRule : IAssetImportRule
@@ -126,8 +126,8 @@ Call `AssetComplianceAuditor` and `ImportAuditExporter` from an Editor script or
 
 ```csharp
 using System.IO;
-using Haru.AssetPolicy.Editor.Core;
-using Haru.AssetPolicy.Editor.Pipeline;
+using AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Pipeline;
 using UnityEditor;
 using UnityEngine;
 
@@ -154,8 +154,8 @@ public static class ImportComplianceCi
 ### 3. Configure a policy asset and pre-build guard from code
 
 ```csharp
-using Haru.AssetPolicy.Editor.Core;
-using Haru.AssetPolicy.Editor.Pipeline;
+using AssetPolicy.Editor.Core;
+using AssetPolicy.Editor.Pipeline;
 using UnityEditor;
 using UnityEngine;
 
@@ -181,17 +181,17 @@ public static class PolicyBootstrap
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `IAssetImportRule` | `Haru.AssetPolicy.Editor.Core` | Extension contract (`Matches`, `Audit`, `Apply`) auto-discovered via `TypeCache` | `SampleNoSpacesInAssetNameRule` (in sample) |
-| `AssetImportPolicyAsset` | `Haru.AssetPolicy.Editor.Core` | ScriptableObject storing enforcement mode, exemptions, rule lists, and starter presets | `ApplyMobile2DAndUiPreset`, `ApplyPc3DUrpPreset`, `ApplyPixelArtPreset` |
-| `RuleOverride<T>` | `Haru.AssetPolicy.Editor.Core` | Opt-in value wrapper (`enabled` + `value`) for non-destructive importer overrides | `RuleOverride<T>.On(...)`, `RuleOverride<T>.Off(...)` |
-| `AssetPathMatcher` | `Haru.AssetPolicy.Editor.Core` | Pure C# normalizer and folder-prefix/glob/extension/exclusion matcher | `NormalizePath`, `Matches`, `MatchesSinglePattern` |
-| `ImportComplianceReport` | `Haru.AssetPolicy.Editor.Core` | Serializable audit result containing counts, `complianceScore`, and `AssetAuditItem` diffs | `ComputeScore` |
-| `AssetComplianceAuditor` | `Haru.AssetPolicy.Editor.Pipeline` | Active policy lookup, custom rule discovery, exemption checks, dry-run audits, and batch apply | `GetActivePolicy`, `RunDryRunAudit`, `ApplyPolicyToAssetPaths` |
-| `TextureRuleProcessor` / `ModelRuleProcessor` / `AudioRuleProcessor` | `Haru.AssetPolicy.Editor.Pipeline` | Type-specific importer audit and apply processors | `Audit`, `Apply` |
-| `AssetImportRulesPostprocessor` | `Haru.AssetPolicy.Editor.Pipeline` | `AssetPostprocessor` applying active policy on Texture, Model, and Audio import | `OnPreprocessTexture`, `OnPreprocessModel`, `OnPreprocessAudio` |
-| `ImportAuditExporter` | `Haru.AssetPolicy.Editor.Pipeline` | Serializes `ImportComplianceReport` to Markdown or JSON | `ToMarkdown`, `ToJson` |
-| `ImportAuditBuildGuard` | `Haru.AssetPolicy.Editor.Pipeline` | Optional `IPreprocessBuildWithReport` hook to warn or fail builds on violations | `Enabled`, `FailOnNonCompliant`, `OnPreprocessBuild` |
-| `AssetImportRulesWindow` | `Haru.AssetPolicy.Editor.UI` | UI Toolkit workbench for policy authoring, auditing, and path testing | `ShowWindow` |
+| `IAssetImportRule` | `AssetPolicy.Editor.Core` | Extension contract (`Matches`, `Audit`, `Apply`) auto-discovered via `TypeCache` | `SampleNoSpacesInAssetNameRule` (in sample) |
+| `AssetImportPolicyAsset` | `AssetPolicy.Editor.Core` | ScriptableObject storing enforcement mode, exemptions, rule lists, and starter presets | `ApplyMobile2DAndUiPreset`, `ApplyPc3DUrpPreset`, `ApplyPixelArtPreset` |
+| `RuleOverride<T>` | `AssetPolicy.Editor.Core` | Opt-in value wrapper (`enabled` + `value`) for non-destructive importer overrides | `RuleOverride<T>.On(...)`, `RuleOverride<T>.Off(...)` |
+| `AssetPathMatcher` | `AssetPolicy.Editor.Core` | Pure C# normalizer and folder-prefix/glob/extension/exclusion matcher | `NormalizePath`, `Matches`, `MatchesSinglePattern` |
+| `ImportComplianceReport` | `AssetPolicy.Editor.Core` | Serializable audit result containing counts, `complianceScore`, and `AssetAuditItem` diffs | `ComputeScore` |
+| `AssetComplianceAuditor` | `AssetPolicy.Editor.Pipeline` | Active policy lookup, custom rule discovery, exemption checks, dry-run audits, and batch apply | `GetActivePolicy`, `RunDryRunAudit`, `ApplyPolicyToAssetPaths` |
+| `TextureRuleProcessor` / `ModelRuleProcessor` / `AudioRuleProcessor` | `AssetPolicy.Editor.Pipeline` | Type-specific importer audit and apply processors | `Audit`, `Apply` |
+| `AssetImportRulesPostprocessor` | `AssetPolicy.Editor.Pipeline` | `AssetPostprocessor` applying active policy on Texture, Model, and Audio import | `OnPreprocessTexture`, `OnPreprocessModel`, `OnPreprocessAudio` |
+| `ImportAuditExporter` | `AssetPolicy.Editor.Pipeline` | Serializes `ImportComplianceReport` to Markdown or JSON | `ToMarkdown`, `ToJson` |
+| `ImportAuditBuildGuard` | `AssetPolicy.Editor.Pipeline` | Optional `IPreprocessBuildWithReport` hook to warn or fail builds on violations | `Enabled`, `FailOnNonCompliant`, `OnPreprocessBuild` |
+| `AssetImportRulesWindow` | `AssetPolicy.Editor.UI` | UI Toolkit workbench for policy authoring, auditing, and path testing | `ShowWindow` |
 
 ## Included samples
 
@@ -209,7 +209,7 @@ The package includes EditMode NUnit tests under `Tests/Editor/` runnable from **
 ## Troubleshooting and limitations
 
 - **Active policy selection and pre-build guard toggles are stored in `EditorPrefs`:** `AssetComplianceAuditor.SetActivePolicy`, `ImportAuditBuildGuard.Enabled`, and `ImportAuditBuildGuard.FailOnNonCompliant` are per-machine Editor preferences rather than fields on `AssetImportPolicyAsset`. On CI runners or fresh checkouts, `GetActivePolicy()` falls back to the first `AssetImportPolicyAsset` found in the project, and `ImportAuditBuildGuard.Enabled` defaults to `false` unless set by your build script.
-- **Custom `IAssetImportRule` classes are not showing up:** Ensure the class is in an Editor assembly, is concrete (not `abstract` or an interface), and has a public parameterless constructor. Instantiation exceptions are logged as warnings with the `[Haru.AssetPolicy]` prefix.
+- **Custom `IAssetImportRule` classes are not showing up:** Ensure the class is in an Editor assembly, is concrete (not `abstract` or an interface), and has a public parameterless constructor. Instantiation exceptions are logged as warnings with the `[AssetPolicy]` prefix.
 - **Dry-run audit scope is limited to Textures, Models, and AudioClips:** `RunDryRunAudit` queries `AssetDatabase.FindAssets("t:Texture t:Model t:AudioClip", ...)`, and `AssetImportRulesPostprocessor` hooks `OnPreprocessTexture`, `OnPreprocessModel`, and `OnPreprocessAudio`. Custom `IAssetImportRule` implementations targeting other asset types will not be visited by the built-in scanner or postprocessor.
 - **Overlapping rules with conflicting values keep reporting diffs:** `ApplyRulesToImporter` runs matching rules in ascending priority order (higher priority overwrites lower priority), while `RunDryRunAudit` checks every matching rule independently. If two overlapping rules enable the same property with different target values, add an `excludePatterns` entry to the lower-priority rule or disable the conflicting override.
 - **Exempting newly imported assets on first import:** `AssetImportRulesPostprocessor` checks `exemptAssetLabel` via `AssetDatabase.LoadMainAssetAtPath` and `AssetDatabase.GetLabels`. Brand-new files do not carry Unity Asset Labels until after their initial import; use `globalIgnorePatterns` (such as `**/*_raw.*`) to exempt assets before first import.
