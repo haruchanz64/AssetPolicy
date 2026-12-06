@@ -39,7 +39,7 @@ namespace AssetPolicy.Editor.UI
         /// <summary>
         /// Opens or focuses the Import Policy Workbench editor window.
         /// </summary>
-        [MenuItem("Tools/AssetPolicy/Import Policy Workbench", false, 150)]
+        [MenuItem("Tools/Asset Import Policy/Import Policy Workbench", false, 150)]
         public static void ShowWindow()
         {
             var window = GetWindow<AssetImportRulesWindow>("AssetImportRules");

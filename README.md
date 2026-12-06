@@ -11,7 +11,7 @@ Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprite
   - **Audio Clips (`AudioImportRuleConfig` / `AudioRuleProcessor`):** `forceToMono`, `loadInBackground`, `ambisonic`, and default sample settings (`loadType`, `compressionFormat`, `quality`, `sampleRateSetting`, and `sampleRateOverride`).
 - **Folder prefix and glob path matching (`AssetPathMatcher`):** Target assets by plain folder prefixes, glob patterns (`*`, `**`, `?`), case-insensitive file extension lists, per-rule `excludePatterns`, global ignore patterns (`**/Editor/**`, `**/Gizmos/**`, `**/*_raw.*` by default), and Unity Asset Labels (`ImportRulesIgnore` by default).
 - **Starter policy presets (`AssetImportPolicyAsset`):** One-click generators for `Mobile 2D/UI/Audio`, `PC 3D URP`, and `Pixel Art` project defaults.
-- **UI Toolkit workbench (`AssetImportRulesWindow`):** Dockable window (`Tools > AssetPolicy > Import Policy Workbench`) with three tabs: **Policy & Presets**, **Compliance Audit** (dry-run scan, category filtering, per-asset Ping/Fix, batch **Apply & Reimport All**, Markdown clipboard copy, JSON export), and **Path Rule Tester**.
+- **UI Toolkit workbench (`AssetImportRulesWindow`):** Dockable window (`Tools > Asset Import Policy > Import Policy Workbench`) with three tabs: **Policy & Presets**, **Compliance Audit** (dry-run scan, category filtering, per-asset Ping/Fix, batch **Apply & Reimport All**, Markdown clipboard copy, JSON export), and **Path Rule Tester**.
 - **Extensible rule engine (`IAssetImportRule`):** Implement `IAssetImportRule` in any Editor assembly to add studio-specific naming checks or custom importer logic; `UnityEditor.TypeCache` discovers concrete types automatically.
 - **Optional pre-build compliance guard (`ImportAuditBuildGuard`):** Implements `IPreprocessBuildWithReport` (`callbackOrder = 15`, disabled by default in `EditorPrefs`) to warn or fail player builds (`BuildFailedException`) when non-compliant assets exist.
 
@@ -47,7 +47,7 @@ Add the package path to `Packages/manifest.json`:
 
 ## Quick start
 
-1. Open **Tools > AssetPolicy > Import Policy Workbench**.
+1. Open **Tools > Asset Import Policy > Import Policy Workbench**.
 2. In the **Policy & Presets** tab, click **Create Mobile 2D/UI/Audio Policy**, **Create PC 3D URP Policy**, or **Create Pixel Art Policy** (or create a blank policy via **Assets > Create > AssetPolicy > Import Policy** and assign it to **Policy Asset**).
 3. Review or edit rules directly in the embedded Inspector, and set `Enforcement Mode` (`AutoApplyOnImport`, `AuditOnly`, or `Disabled`).
 4. Switch to **Compliance Audit** and click **Scan Project (Dry Run)** to view the compliance score and exact `Current -> Expected` diffs without modifying any assets.
