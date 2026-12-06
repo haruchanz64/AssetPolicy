@@ -1,4 +1,4 @@
-# unity-asset-import-policy
+# AssetPolicy
 
 Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprites, UI textures, general textures, 3D Models, and Audio clips. It enforces team-configured `AssetImportPolicyAsset` rules automatically via `AssetPostprocessor`, audits existing project assets with non-destructive `Current -> Expected` property diffs, and supports custom `IAssetImportRule` extensions discovered via `TypeCache`.
 
@@ -30,7 +30,7 @@ Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprite
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/unity-asset-import-policy.git
+https://github.com/haruchanz64/AssetPolicy.git
 ```
 
 ### Local package
@@ -40,7 +40,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.asset-import-policy": "file:../Plugins/unity-asset-import-policy"
+    "com.haruchanz64.asset-policy": "file:../Plugins/AssetPolicy"
   }
 }
 ```
