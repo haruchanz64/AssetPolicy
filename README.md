@@ -1,4 +1,4 @@
-# AssetPolicy
+# unity-asset-import-policy
 
 Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprites, UI textures, general textures, 3D Models, and Audio clips. It enforces team-configured `AssetImportPolicyAsset` rules automatically via `AssetPostprocessor`, audits existing project assets with non-destructive `Current -> Expected` property diffs, and supports custom `IAssetImportRule` extensions discovered via `TypeCache`.
 
