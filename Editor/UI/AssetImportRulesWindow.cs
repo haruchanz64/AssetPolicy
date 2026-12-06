@@ -484,7 +484,7 @@ namespace AssetPolicy.Editor.UI
         /// <summary>Loads <c>AssetImportRulesStyles.uss</c> from the package path (or falls back to an AssetDatabase search) and attaches it.</summary>
         private static void AttachStyles(VisualElement target)
         {
-            const string pkgPath = "Packages/com.haruchanz64.assetpolicy/Editor/UI/AssetImportRulesStyles.uss";
+            const string pkgPath = "Packages/com.haruchanz64.asset-import-policy/Editor/UI/AssetImportRulesStyles.uss";
             var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(pkgPath);
             if (sheet == null)
             {

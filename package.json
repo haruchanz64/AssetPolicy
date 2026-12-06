@@ -1,5 +1,5 @@
 {
-  "name": "com.haruchanz64.assetpolicy",
+  "name": "com.haruchanz64.asset-import-policy",
   "version": "1.0.1",
   "displayName": "AssetPolicy",
   "description": "Rule-driven Unity Editor pipeline for auditing and enforcing Sprite, Texture, 3D Model, and Audio import settings via AssetPostprocessor and dry-run diffs.",

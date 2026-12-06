@@ -40,7 +40,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.assetpolicy": "file:../Plugins/unity-asset-import-policy"
+    "com.haruchanz64.asset-import-policy": "file:../Plugins/unity-asset-import-policy"
   }
 }
 ```
