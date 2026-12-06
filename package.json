@@ -6,25 +6,25 @@
   "unity": "6000.0",
   "license": "MIT",
   "keywords": [
-    "asset-pipeline",
-    "assetpostprocessor",
-    "optimization",
-    "sprites",
-    "textures",
-    "models",
-    "audio",
-    "editor-tools",
-    "ui-toolkit"
-  ],
+          "asset-pipeline",
+          "assetpostprocessor",
+          "optimization",
+          "sprites",
+          "textures",
+          "models",
+          "audio",
+          "editor-tools",
+          "ui-toolkit"
+        ],
   "author": {
-    "name": "haruchanz64",
-    "url": "https://haruchanz64.github.io"
-  },
+         "name": "haruchanz64",
+         "url": "https://haruchanz64.github.io"
+       },
   "samples": [
-    {
-      "displayName": "AssetPolicy",
-      "description": "Rule-driven Unity Editor pipeline for auditing and enforcing Sprite, Texture, 3D Model, and Audio import settings via AssetPostprocessor and dry-run diffs.",
-      "path": "Samples~/CustomRule"
-    }
-  ]
+          {
+            "displayName": "Custom Rule",
+            "description": "Example IAssetImportRule implementation enforcing no spaces in asset names.",
+            "path": "Samples~/CustomRule"
+          }
+        ]
 }
