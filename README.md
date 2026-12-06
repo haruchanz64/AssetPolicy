@@ -30,7 +30,7 @@ Rule-driven Unity Editor pipeline and UI Toolkit compliance workbench for Sprite
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/AssetPolicy.git
+https://github.com/haruchanz64/unity-asset-import-policy.git
 ```
 
 ### Local package
@@ -40,7 +40,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.assetpolicy": "file:../Plugins/AssetPolicy"
+    "com.haruchanz64.assetpolicy": "file:../Plugins/unity-asset-import-policy"
   }
 }
 ```
