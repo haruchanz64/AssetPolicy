@@ -1,11 +1,11 @@
 # Changelog
 
-## [1.0.1] - 2026-11-17
+## [1.0.1] - 2026-02-12
 ### Documentation
 - Expanded `README.md` with architecture details, copy-pasteable C# usage and custom `IAssetImportRule` examples, core API table, sample and test references, and troubleshooting notes.
 - Added XML documentation comments across all Editor and Sample C# types, methods, properties, and configuration fields.
 
-## [1.0.0] - 2025-11-03
+## [1.0.0] - 2026-01-06
 ### Added
 - `AssetImportPolicyAsset` ScriptableObject with non-destructive `RuleOverride<T>` configurations for Textures/Sprites/UI, 3D Models, and Audio clips.
 - Starter presets for Mobile 2D/UI/Audio, PC 3D URP, and Pixel Art projects.
