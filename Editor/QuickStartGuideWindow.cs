@@ -35,7 +35,6 @@ namespace AssetPolicy.Editor
             }
         }
 
-        [MenuItem("Tools/Asset Import Policy/Quick Start Guide", false, 151)]
         public static void OpenWindow()
         {
             var window = GetWindow<QuickStartGuideWindow>(true, "Asset Import Policy — Quick Start");
