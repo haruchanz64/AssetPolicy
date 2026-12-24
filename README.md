@@ -181,7 +181,7 @@ public static class PolicyBootstrap
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `IAssetImportRule` | `AssetPolicy.Editor.Core` | Extension contract (`Matches`, `Audit`, `Apply`) auto-discovered via `TypeCache` | `SampleNoSpacesInAssetNameRule` (in sample) |
+| `IAssetImportRule` | `AssetPolicy.Editor.Core` | Extension contract (`Matches`, `Audit`, `Apply`) auto-discovered via `TypeCache` | See `Code examples` above |
 | `AssetImportPolicyAsset` | `AssetPolicy.Editor.Core` | ScriptableObject storing enforcement mode, exemptions, rule lists, and starter presets | `ApplyMobile2DAndUiPreset`, `ApplyPc3DUrpPreset`, `ApplyPixelArtPreset` |
 | `RuleOverride<T>` | `AssetPolicy.Editor.Core` | Opt-in value wrapper (`enabled` + `value`) for non-destructive importer overrides | `RuleOverride<T>.On(...)`, `RuleOverride<T>.Off(...)` |
 | `AssetPathMatcher` | `AssetPolicy.Editor.Core` | Pure C# normalizer and folder-prefix/glob/extension/exclusion matcher | `NormalizePath`, `Matches`, `MatchesSinglePattern` |
@@ -192,12 +192,6 @@ public static class PolicyBootstrap
 | `ImportAuditExporter` | `AssetPolicy.Editor.Pipeline` | Serializes `ImportComplianceReport` to Markdown or JSON | `ToMarkdown`, `ToJson` |
 | `ImportAuditBuildGuard` | `AssetPolicy.Editor.Pipeline` | Optional `IPreprocessBuildWithReport` hook to warn or fail builds on violations | `Enabled`, `FailOnNonCompliant`, `OnPreprocessBuild` |
 | `AssetImportRulesWindow` | `AssetPolicy.Editor.UI` | UI Toolkit workbench for policy authoring, auditing, and path testing | `ShowWindow` |
-
-## Included samples
-
-Import **Custom Import Rule Sample** (`Samples~/CustomRule`) from the Package Manager **Samples** tab:
-
-- `SampleNoSpacesInAssetNameRule`: audit-only `IAssetImportRule` (`RuleId = "TEAM_NAME_01"`, `Priority = 50`) checking that assets under `Assets/Art/**` do not contain spaces in their filenames and suggesting underscore-separated replacements in audit diffs.
 
 ## Testing
 
@@ -220,3 +214,7 @@ The package includes EditMode NUnit tests under `Tests/Editor/` runnable from **
 ## License
 
 [MIT](LICENSE.md)
+
+## Architecture & Codebase Guide
+
+See [Documentation~/ARCHITECTURE.md](Documentation~/ARCHITECTURE.md) for the assembly dependency graph, folder map, execution flow, extension points, and test suite.

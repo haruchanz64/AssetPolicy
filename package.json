@@ -19,12 +19,5 @@
   "author": {
          "name": "haruchanz64",
          "url": "https://haruchanz64.github.io"
-       },
-  "samples": [
-          {
-            "displayName": "Custom Rule",
-            "description": "Example IAssetImportRule implementation enforcing no spaces in asset names.",
-            "path": "Samples~/CustomRule"
-          }
-        ]
+       }
 }
